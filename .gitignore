@@ -1,7 +1,51 @@
+
+# Python cache
 __pycache__/
 *.py[cod]
-*.egg-info/
+*$py.class
+
+# Build and distribution
 build/
 dist/
+*.egg-info/
+.eggs/
+wheels/
+*.egg
+MANIFEST
+
+# Virtual environments
 .venv/
 venv/
+env/
+ENV/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# IDEs and editors
+.idea/
+.vscode/
+.spyproject
+.spyderproject
+
+# Python tools
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+.dmypy.json
+
+# Secrets and local configuration
+.env
+.env.*
+.pypirc
+
+# OS files
+.DS_Store
+Thumbs.db
+
