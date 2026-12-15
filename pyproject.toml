@@ -4,18 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ar-library"
-version = "1.0.0"
+version = "2.1.0"
 description = "A Python library for terminal animations and rendering"
 requires-python = ">=3.9"
-authors = [
-    {name = "DevilsKing"}
-]
-dependencies = [
-    "wcwidth"
-]
+dependencies = ["wcwidth"]
 readme = "README.md"
 license = "MIT"
+authors = [{name = "DevilsKing"}]
 
 [tool.setuptools.packages.find]
 include = ["AR*"]
-

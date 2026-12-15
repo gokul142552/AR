@@ -2,7 +2,7 @@ AR — Animation Renderer
 
 A Python library for terminal-based rendering and animations.
 
-AR provides tools for creating animated text, formatted terminal interfaces, frame-based sprite animations, and keyboard reaction input.
+AR provides tools for creating animated text, formatted terminal interfaces, customizable progress bars, frame-based sprite animations, and keyboard reaction input.
 
 📦 Installation
 
@@ -10,16 +10,19 @@ Install AR from PyPI:
 
 pip install ar-library
 
-To install a specific version:
+Install a specific version:
 
-pip install ar-library==1.0.0
+pip install ar-library==2.1.0
 
 🚀 Quick Start
 
 import AR
 
 # Draw a terminal interface
-AR.draw("Hello", "Welcome to AR!")
+AR.draw.box("Hello", "Welcome to AR!")
+
+# Display a progress bar
+print(AR.draw.bar(100, 35, label="♥", ending="%"))
 
 # Animate text
 AR.animation.text("Loading...")
@@ -36,6 +39,7 @@ print(result)
 - Text Animation: Character-by-character text animation.
 - Word Animation: Word-by-word text animation.
 - Terminal Drawing: Formatted terminal interfaces with Unicode borders.
+- Progress Bars: Customizable terminal progress bars.
 - Unicode Width Handling: Better alignment for wide terminal characters.
 - Sprite Animation: Frame-based terminal animations.
 - JSON Animation Loading: Load sprite animations from JSON files.
@@ -45,37 +49,42 @@ print(result)
 
 1. Terminal Drawing
 
-AR.draw()
+AR provides a drawing interface through "AR.draw".
 
-Draws a formatted terminal interface with a decorative title and bordered content area.
+Box Renderer
+
+Use:
+
+AR.draw.box()
 
 Syntax:
 
-AR.draw(title="Default Title", *texts, delay=0.015, wbw=False)
+AR.draw.box(
+    title="Default Title",
+    *texts,
+    delay=0.015,
+    wbw=False
+)
 
 Parameters:
 
-- title (String): Title displayed above the content box. Default is "Default Title".
-- *texts (Strings): Content lines displayed inside the box. Defaults to "Default Label" if none are provided.
-- delay (Number): Animation delay in seconds. Default is 0.015.
-- wbw (Boolean): Enables word-by-word animation. Default is False.
+- "title" (String): Title displayed above the content box.
+- "*texts" (Strings): Content lines displayed inside the box.
+- "delay" (Number): Animation delay in seconds. Default is "0.015".
+- "wbw" (Boolean): Enables word-by-word animation. Default is "False".
 
 Example:
 
-import AR
-
-AR.draw(
+AR.draw.box(
     "My Application",
     "Welcome!",
     "AR is running.",
     "Unicode support: ✓"
 )
 
-By default, content is animated character by character.
+Change animation speed:
 
-Change the animation speed:
-
-AR.draw(
+AR.draw.box(
     "Loading",
     "Initializing application...",
     delay=0.03
@@ -83,7 +92,7 @@ AR.draw(
 
 Enable word-by-word animation:
 
-AR.draw(
+AR.draw.box(
     "Loading",
     "Initializing application...",
     delay=0.2,
@@ -93,9 +102,67 @@ AR.draw(
 Rendering details:
 
 - Uses Unicode box-drawing characters.
-- Calculates display width using wcwidth.
+- Calculates display width using "wcwidth".
 - Pads content to maintain consistent alignment.
 - Uses the text animation engine to render content.
+
+Progress Bar
+
+Use:
+
+AR.draw.bar()
+
+Syntax:
+
+AR.draw.bar(
+    total,
+    current,
+    fill="━",
+    empty="─",
+    label="",
+    ending="",
+    width=10
+)
+
+Parameters:
+
+- "total" (Number): Maximum value of the bar. Must be greater than zero.
+- "current" (Number): Current progress value.
+- "fill" (String): Character used for filled sections. Default is ""━"".
+- "empty" (String): Character used for empty sections. Default is ""─"".
+- "label" (String): Text displayed before the bar.
+- "ending" (String): Text displayed after the current value.
+- "width" (Integer): Number of bar sections. Default is "10".
+
+Example:
+
+print(
+    AR.draw.bar(
+        100,
+        35,
+        label="♥",
+        ending="%"
+    )
+)
+
+Output:
+
+♥ ━━━─────── 35%
+
+The bar automatically:
+
+- Calculates the filled sections.
+- Limits the current value to the range between zero and total.
+- Changes its color according to progress.
+- Returns the completed bar as a string.
+
+Default colors:
+
+- Red: 35% or below.
+- Yellow: Above 35% and up to 60%.
+- White: Above 60%.
+
+The "fill", "empty", "label", "ending", and "width" parameters allow customization.
 
 2. Text Animation
 
@@ -114,10 +181,10 @@ AR.animation.text(
 
 Parameters:
 
-- text (String): Text to animate. Required.
-- delay (Number): Delay in seconds between animated characters or words. Default is 0.015.
-- space (Boolean): Prints a newline after animation. Default is True.
-- wbw (Boolean): Enables word-by-word animation. Default is False.
+- "text" (String): Text to animate. Required.
+- "delay" (Number): Delay in seconds between animated characters or words. Default is "0.015".
+- "space" (Boolean): Prints a newline after animation. Default is "True".
+- "wbw" (Boolean): Enables word-by-word animation. Default is "False".
 
 Character-by-character animation:
 
@@ -164,10 +231,10 @@ AR.animation.sprite.animate(
 
 Parameters:
 
-- cycles (Integer): Number of times the complete animation repeats.
-- frames (List of strings): Text sprites representing animation frames.
-- delays (List of numbers): Delay in seconds for each corresponding frame.
-- hold (Integer): Number of times each frame is printed.
+- "cycles" (Integer): Number of times the complete animation repeats.
+- "frames" (List of strings): Text sprites representing animation frames.
+- "delays" (List of numbers): Delay in seconds for each corresponding frame.
+- "hold" (Integer): Number of times each frame is printed.
 
 Example:
 
@@ -190,11 +257,11 @@ AR.animation.sprite.animate(
     hold=5
 )
 
-Each frame is printed repeatedly according to hold, with its corresponding delay.
+Each frame is printed repeatedly according to "hold", with its corresponding delay.
 
-The animation repeats according to cycles.
+The animation repeats according to "cycles".
 
-The frames and delays lists must contain matching numbers of elements.
+The "frames" and "delays" lists must contain matching numbers of elements.
 
 4. JSON Sprite Animation
 
@@ -236,43 +303,43 @@ Metadata
 
 The metadata object contains information about the animation.
 
-- name (String): Descriptive animation name. Currently not used by the loader.
-- cycle (Integer): Number of times the animation repeats. Required.
-- hold (Integer): Number of times each frame is printed. Optional, defaults to 5.
+- "name" (String): Descriptive animation name. Currently not used by the loader.
+- "cycle" (Integer): Number of times the animation repeats. Required.
+- "hold" (Integer): Number of times each frame is printed. Optional, defaults to "5".
 
 Frame Properties
 
-Each object inside the frames list represents one animation frame.
+Each object inside the "frames" list represents one animation frame.
 
-- sprite (String): Text displayed for the frame. Required.
-- delays (Number): Delay in seconds between repeated prints of the frame. Required.
+- "sprite" (String): Text displayed for the frame. Required.
+- "delays" (Number): Delay in seconds between repeated prints of the frame. Required.
 
 Understanding hold and delays
 
 These properties control different aspects of playback.
 
-- hold determines how many times a frame is printed.
-- delays determines how long the animation waits between those prints.
+- "hold" determines how many times a frame is printed.
+- "delays" determines how long the animation waits between those prints.
 
-For example, with hold set to 5 and delays set to 0.2, the frame is printed five times with a 0.2-second delay between consecutive prints.
+For example, with "hold" set to "5" and "delays" set to "0.2", the frame is printed five times with a 0.2-second delay between consecutive prints.
 
 How JSON Loading Works
 
-When AR.animation.sprite.load() is called:
+When "AR.animation.sprite.load()" is called:
 
 1. The terminal is cleared.
 2. The JSON file is opened and parsed.
 3. Frame sprites are extracted.
 4. Corresponding delays are extracted.
 5. The animation cycle count is read.
-6. The hold value is read, defaulting to 5 if omitted.
+6. The hold value is read, defaulting to "5" if omitted.
 7. The animation engine starts playback.
 
-Important: The JSON loader expects the frames list and metadata.cycle to exist. Each frame must contain both sprite and delays.
+Important: The JSON loader expects the "frames" list and "metadata.cycle" to exist. Each frame must contain both "sprite" and "delays".
 
 5. Quick Reaction
 
-AR provides a keyboard reaction function using Python's curses module.
+AR provides a keyboard reaction function using Python's "curses" module.
 
 Syntax:
 
@@ -280,17 +347,15 @@ AR.quickreaction(target, timeout=1)
 
 Parameters:
 
-- target (String): Expected sequence of characters. Required.
-- timeout (Number): Timeout in seconds for each expected character. Default is 1.
+- "target" (String): Expected sequence of characters. Required.
+- "timeout" (Number): Timeout in seconds for each expected character. Default is "1".
 
 Return values:
 
-- True: The entered sequence matches the target.
-- False: The input timed out or did not match.
+- "True": The entered sequence matches the target.
+- "False": The input timed out or did not match.
 
 Example:
-
-import AR
 
 result = AR.quickreaction("abc", timeout=3)
 
@@ -301,40 +366,17 @@ else:
 
 The function waits for the expected characters in order.
 
-For example, if the target is "abc", the user must enter a, then b, then c.
+For example, if the target is ""abc"", the user must enter "a", then "b", then "c".
 
 The timeout is applied separately to each expected character.
 
 Platform Compatibility
 
-Quick Reaction relies on Python's curses module.
+Quick Reaction relies on Python's "curses" module.
 
 It is available in many Unix-like environments, including Linux and Termux.
 
-Standard Windows Python installations may require an additional windows-curses dependency.
-
-📁 Project Structure
-
-AR/
-├── __init__.py
-├── core.py
-├── drawing.py
-├── input.py
-├── utils.py
-└── animations/
-    ├── __init__.py
-    ├── text.py
-    └── sprite.py
-
-Module Description
-
-- init.py: Exposes the public library interface.
-- core.py: Provides the main AR class and connects library components.
-- drawing.py: Handles terminal interface drawing.
-- input.py: Implements keyboard reaction input.
-- utils.py: Contains shared utility functions.
-- animations/text.py: Handles text animations.
-- animations/sprite.py: Handles sprite animation and JSON loading.
+Standard Windows Python installations may require an additional "windows-curses" dependency.
 
 📜 License
 
@@ -342,7 +384,7 @@ AR is distributed under the MIT License.
 
 You are free to use, modify, distribute, and incorporate this library into your own projects, subject to the license terms.
 
-See the LICENSE file for the complete license.
+See the "LICENSE" file for the complete license.
 
 👑 Credits
 

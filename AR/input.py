@@ -1,8 +1,8 @@
 import curses
 
-def quickreaction(target, timeout=1000):
+def quickreaction(target, timeout=1):
     def _run(screen):
-        screen.timeout(int(timeout * 1000))
+        screen.timeout(int(timeout*1000))
         screen.refresh()
         ans = ""
 
